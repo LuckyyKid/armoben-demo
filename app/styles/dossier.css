@@ -1,0 +1,334 @@
+/* Dossier : en-tête avec la chaîne du dossier, onglets, file des dossiers, conformité, besoins
+   par fournisseur, prise de mesure. Composants : components/dossier/, app/page.tsx, components/achats/. */
+
+/* En-tête du dossier */
+.entete-dossier {
+  padding: var(--e5) var(--e6) var(--e4);
+  border-radius: var(--rayon);
+  margin: var(--e2) 0 var(--e4);
+}
+.entete-haut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e6);
+}
+.entete-numero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e4);
+  align-items: baseline;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.entete-dossier h1 {
+  margin: var(--e2) 0 var(--e2);
+  font-size: var(--t-page);
+  line-height: 1.15;
+}
+.ligne-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e1) var(--e5);
+  color: var(--texte2);
+}
+.entete-etats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2) var(--e5);
+  margin-top: var(--e3);
+  font-size: var(--t-petit);
+}
+.entete-montant {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 240px;
+}
+.entete-montant strong {
+  font-size: var(--t-chiffre);
+  font-weight: 300;
+  color: var(--marine-fonce);
+  font-variant-numeric: tabular-nums;
+}
+.entete-montant .discret {
+  font-size: var(--t-petit);
+}
+.entete-action {
+  margin-top: var(--e4);
+}
+
+/* La chaîne du dossier : rond plein = fait, rond creux = pas encore, point marine = en cours. */
+.chaine {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--e2);
+  list-style: none;
+  margin: var(--e5) 0 0;
+  padding: var(--e4) 0 0;
+  border-top: 1px solid var(--filet);
+}
+.chaine li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--e5);
+  font-size: var(--t-petit);
+  line-height: 1.3;
+}
+/* Le trait qui relie les maillons, sous les ronds. */
+.chaine li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: calc(-1 * var(--e2));
+  height: 2px;
+  background: var(--filet);
+}
+.chaine li:last-child::before {
+  right: 0;
+}
+.chaine li.fait::before {
+  background: var(--marine-clair);
+}
+.chaine-rond {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--fond);
+  box-shadow: inset 0 0 0 2px rgba(19, 28, 43, 0.25);
+}
+.chaine li.fait .chaine-rond {
+  background: var(--marine);
+  box-shadow: none;
+}
+.chaine li.en-cours .chaine-rond {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--marine), 0 0 0 4px rgba(249, 167, 107, 0.45);
+}
+.chaine strong {
+  font-weight: 600;
+  color: var(--texte);
+}
+.chaine li.a-venir strong {
+  color: var(--texte3);
+}
+.chaine small {
+  color: var(--texte3);
+}
+
+/* Onglets du dossier : défilent dans leur cadre sur téléphone. */
+.onglets-dossier {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.onglets-dossier button {
+  white-space: nowrap;
+}
+
+/* File des dossiers */
+.barre-liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3) var(--e4);
+  margin-bottom: var(--e2);
+}
+.barre-liste h2 {
+  margin: 0;
+  margin-right: auto;
+}
+.barre-liste .segments {
+  margin-bottom: 0;
+}
+.ligne-dossier {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr) 260px 120px;
+  gap: var(--e4);
+  align-items: center;
+}
+.ligne-dossier .numero {
+  font-size: var(--t-petit);
+}
+.ligne-dossier .montant {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.etape-dossier small.sous {
+  margin-top: 2px;
+}
+
+.groupe-modele {
+  margin-bottom: var(--e5);
+}
+.groupe-modele h3 {
+  margin-bottom: var(--e2);
+}
+
+/* Conformité : les trois sources comparées, puis les écarts. */
+.trois-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e3);
+  margin-bottom: var(--e4);
+}
+.trois-sources > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--e4);
+  border-radius: var(--rayon-petit);
+}
+.trois-sources strong {
+  color: var(--marine-fonce);
+}
+.trois-sources small {
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.ecart {
+  padding: var(--e4);
+  margin-bottom: var(--e3);
+  border-radius: var(--rayon-petit);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px var(--filet);
+}
+.ecart-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+  margin-bottom: var(--e2);
+}
+.ecart-comparaison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+  margin-bottom: var(--e3);
+}
+.ecart-comparaison > div {
+  padding: var(--e3);
+  border-radius: var(--rayon-petit);
+  background: rgba(203, 216, 220, 0.35);
+}
+.ecart-comparaison > div:first-child {
+  background: rgba(192, 53, 43, 0.08);
+}
+.ecart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e2);
+}
+.ecart-actions .saisie {
+  flex: 1 1 220px;
+  width: auto;
+}
+
+/* Besoins par fournisseur */
+.fournisseur {
+  padding: var(--e4) 0;
+  border-top: 1px solid var(--filet);
+}
+.fournisseur:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.fournisseur-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e2) var(--e4);
+  margin-bottom: var(--e2);
+}
+.fournisseur-tete h3 {
+  margin: 0;
+}
+
+.resume-transmission {
+  margin: 0 0 var(--e4);
+  color: var(--texte2);
+}
+.phrase-client {
+  margin: 0 0 var(--e4);
+  font-size: var(--t-intertitre);
+  font-weight: 300;
+  color: var(--marine-fonce);
+}
+
+@media (max-width: 1100px) {
+  .chaine {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--e4);
+  }
+  .ligne-dossier {
+    grid-template-columns: 110px minmax(0, 1fr) 120px;
+  }
+  .ligne-dossier .etape-dossier {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .entete-dossier {
+    padding: var(--e4);
+  }
+  .entete-haut {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e4);
+  }
+  .entete-dossier h1 {
+    font-size: var(--t-chiffre);
+  }
+  .entete-montant {
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+  }
+  /* La chaîne passe à la verticale : un maillon par ligne. */
+  .chaine {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--e3);
+  }
+  .chaine li {
+    padding: 0 0 0 var(--e6);
+  }
+  .chaine li::before {
+    top: 16px;
+    bottom: calc(-1 * var(--e3));
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .chaine li:last-child::before {
+    display: none;
+  }
+  .trois-sources,
+  .ecart-comparaison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ligne-dossier {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ligne-dossier .quoi,
+  .ligne-dossier .etape-dossier {
+    grid-column: 1 / -1;
+  }
+  .ligne-dossier .numero {
+    grid-row: 1;
+  }
+  .ligne-dossier .montant {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

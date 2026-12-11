@@ -1,0 +1,211 @@
+/* Structure commune : bandeau de prototype, coquille (menu latéral et contenu), titre de page, pied de page.
+   Composants : components/structure/ et components/interface/TitrePage.tsx. */
+
+.mention {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e1) var(--e3);
+  padding: var(--e2) var(--e4);
+  font-size: var(--t-petit);
+  color: #fff;
+  background: var(--marine);
+  text-align: center;
+}
+.mention strong {
+  font-weight: 600;
+}
+
+/* La coquille : le menu à gauche, la page à droite. */
+.coquille {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: var(--e5);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--e4);
+}
+.contenu {
+  min-width: 0;
+  padding: var(--e2) var(--e2) var(--e7);
+}
+
+/* Menu latéral, collé en haut pendant le défilement. */
+.menu {
+  position: sticky;
+  top: var(--e4);
+  align-self: start;
+  border-radius: var(--rayon);
+  padding: var(--e5) var(--e4);
+}
+.menu-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+/* Le logo officiel a un fond blanc : on l'assume comme une plaque, à la manière d'une enseigne. */
+.logo {
+  display: block;
+  padding: var(--e2) var(--e3);
+  border-radius: var(--rayon-petit);
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--filet);
+}
+.logo-image {
+  display: block;
+  width: 156px;
+  height: auto;
+}
+.bouton-menu {
+  display: none;
+}
+.menu-sous-titre {
+  margin: var(--e3) 0 var(--e5);
+  padding-bottom: var(--e4);
+  border-bottom: 2px solid var(--laiton);
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.menu-espace {
+  margin-bottom: var(--e4);
+}
+.menu-espace-nom {
+  display: block;
+  margin: 0 0 var(--e1) var(--e3);
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.menu-entree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--e2) var(--e3);
+  border-radius: var(--rayon-petit);
+  font-weight: 600;
+  color: var(--texte2);
+  transition: background 0.2s, color 0.2s;
+}
+.menu-entree:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--marine-fonce);
+}
+.menu-entree.actif {
+  background: var(--marine);
+  color: #fff;
+}
+.compteur {
+  margin-left: var(--e2);
+  min-width: 22px;
+  padding: 0 var(--e2);
+  border-radius: 999px;
+  background: rgba(var(--halo), 0.14);
+  color: var(--marine);
+  font-size: var(--t-petit);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.menu-entree.actif .compteur {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+/* Titre de page : repère, phrase avec les vrais chiffres, une ligne de complément, l'action à droite. */
+.titre-page {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--e5);
+  margin: var(--e4) 0 var(--e5);
+}
+.repere {
+  display: block;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+  margin-bottom: var(--e1);
+}
+.titre-page h1 {
+  margin: 0;
+  font-size: var(--t-page);
+  line-height: 1.15;
+  max-width: 24ch;
+}
+.titre-page p {
+  margin: var(--e3) 0 0;
+  color: var(--texte2);
+  max-width: 720px;
+}
+.titre-page .actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--e3);
+  flex-wrap: wrap;
+}
+
+.contexte-suivi {
+  margin: var(--e2) 0 0;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+
+.pied {
+  margin-top: var(--e7);
+  padding-top: var(--e4);
+  border-top: 1px solid var(--filet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3) var(--e5);
+  justify-content: space-between;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+
+/* Tablette et téléphone : le menu devient une barre en haut, avec un bouton qui ouvre la liste. */
+@media (max-width: 960px) {
+  .coquille {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e3);
+    padding: var(--e3);
+  }
+  .contenu {
+    padding: 0 0 var(--e7);
+  }
+  .menu {
+    position: relative;
+    top: 0;
+    padding: var(--e3) var(--e4);
+  }
+  .logo-image {
+    width: 112px;
+  }
+  .bouton-menu {
+    display: inline-flex;
+    padding: var(--e2) var(--e4);
+    border-radius: var(--rayon-petit);
+    background: var(--marine);
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--t-petit);
+  }
+  .menu-sous-titre,
+  .menu nav {
+    display: none;
+  }
+  .menu.ouvert .menu-sous-titre,
+  .menu.ouvert nav {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .titre-page {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .titre-page h1 {
+    font-size: var(--t-chiffre);
+  }
+  .titre-page .actions {
+    margin-left: 0;
+  }
+}

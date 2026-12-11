@@ -1,0 +1,95 @@
+/* Demandes : courriel affiché avec ce que l'analyse a repéré, étapes du traitement automatique,
+   téléphone qui reçoit le SMS de résumé. Composants : components/demandes/. */
+
+.traitement .bloc h2 {
+  margin-bottom: var(--e2);
+}
+
+.courriel {
+  white-space: pre-wrap;
+  font-size: var(--t-petit);
+  color: var(--texte2);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  border-radius: var(--rayon-petit);
+  padding: var(--e4);
+  margin-bottom: var(--e3);
+  max-height: 340px;
+  overflow: auto;
+}
+mark {
+  background: rgba(249, 167, 107, 0.45);
+  color: var(--texte);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.etapes {
+  list-style: none;
+  margin: 0 0 var(--e4);
+  padding: 0;
+}
+.etapes li {
+  display: flex;
+  gap: var(--e4);
+  padding: var(--e3) 0;
+  border-top: 1px solid var(--filet);
+  color: var(--texte3);
+  transition: color 0.3s;
+}
+.etapes li:first-child {
+  border-top: 0;
+}
+.etapes li.faite {
+  color: var(--texte);
+}
+.etapes li .puce {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--t-petit);
+  background: rgba(19, 28, 43, 0.06);
+  transition: background 0.3s, color 0.3s;
+}
+.etapes li.faite .puce {
+  background: var(--marine);
+  color: #fff;
+}
+.etapes li.encours .puce {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--marine), 0 0 0 4px rgba(249, 167, 107, 0.45);
+  color: var(--marine);
+}
+
+.telephone {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 34px;
+  padding: var(--e3);
+  background: #10151e;
+  box-shadow: inset 0 0 0 2px #2a313d, 0 30px 60px -30px rgba(19, 28, 43, 0.6);
+}
+.telephone .ecran {
+  border-radius: var(--rayon);
+  background: #f4f6f8;
+  padding: var(--e4) var(--e3);
+  min-height: 300px;
+}
+.telephone .entete-sms {
+  text-align: center;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+  margin-bottom: var(--e3);
+}
+.bulle {
+  background: #e4e9ee;
+  border-radius: 18px 18px 18px 6px;
+  padding: var(--e2) var(--e3);
+  font-size: var(--t-petit);
+  line-height: 1.45;
+  color: var(--texte);
+}

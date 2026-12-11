@@ -1,0 +1,475 @@
+/* Pièces d'interface réutilisées sur toutes les pages : boutons, états, blocs, lignes, bande de chiffres,
+   segments, tableaux, grilles, personne, champs, pastilles, exports, messages.
+   Composants : components/interface/, components/pieces/, components/achats/. */
+
+/* Boutons : un seul bouton plein (marine) par écran ; « contour » pour une action dans un bloc ;
+   « verre-bouton » pour une action secondaire. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  height: 44px;
+  padding: 0 var(--e5);
+  border-radius: var(--rayon-petit);
+  font-size: var(--t-texte);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+}
+.bouton.plein {
+  background: var(--marine);
+  color: #fff;
+}
+.bouton.plein:hover {
+  background: var(--marine-fonce);
+}
+.bouton.contour {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1.5px var(--marine);
+  color: var(--marine);
+}
+.bouton.contour:hover {
+  background: #fff;
+}
+.bouton.verre-bouton {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  color: var(--texte2);
+}
+.bouton.verre-bouton:hover {
+  background: rgba(255, 255, 255, 0.9);
+}
+.bouton.petit {
+  height: 36px;
+  padding: 0 var(--e4);
+  font-size: var(--t-petit);
+}
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e3);
+}
+
+.lien {
+  color: var(--marine);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lien:hover {
+  text-decoration: underline;
+}
+
+/* États : un point de couleur et un mot, jamais une pastille à fond coloré. */
+.etat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  color: var(--texte);
+}
+.etat i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--sain);
+}
+.etat.surveiller i {
+  background: var(--surveiller);
+}
+.etat.encours i {
+  background: var(--marine);
+}
+.etat.neutre i {
+  background: rgba(19, 28, 43, 0.35);
+}
+.etat.probleme {
+  color: var(--probleme);
+}
+.etat.probleme i {
+  background: var(--probleme);
+}
+.manque {
+  color: var(--probleme);
+}
+.ok {
+  color: var(--sain);
+}
+.attention {
+  color: var(--surveiller);
+}
+.discret {
+  color: var(--texte3);
+}
+.petit-texte {
+  font-size: var(--t-petit);
+}
+.erreur {
+  display: block;
+  margin: var(--e2) 0 0;
+  font-size: var(--t-petit);
+  color: var(--probleme);
+}
+
+/* Blocs de verre */
+.bloc {
+  margin-bottom: var(--e4);
+  padding: var(--e5);
+  border-radius: var(--rayon);
+}
+.bloc h2 {
+  margin: 0 0 var(--e1);
+  font-size: var(--t-bloc);
+  line-height: 1.25;
+}
+.bloc h3 {
+  margin: 0 0 var(--e2);
+  font-size: var(--t-intertitre);
+}
+.bloc > p.aide,
+.bloc .aide {
+  margin: 0 0 var(--e4);
+  color: var(--texte3);
+  font-size: var(--t-petit);
+}
+/* Bloc d'alerte : un contour rouge, le titre dit le problème avec son nombre. */
+.bloc.alerte {
+  box-shadow: inset 0 0 0 1.5px rgba(192, 53, 43, 0.55), 0 24px 48px -28px rgba(19, 28, 43, 0.28);
+}
+.bloc.alerte h2 {
+  color: var(--probleme);
+}
+/* Bloc qui attend une décision : un filet chaud de la marque en haut. */
+.bloc.alerte-douce {
+  box-shadow: inset 0 3px 0 var(--laiton), inset 0 0 0 1px var(--verre-bord), 0 0 0 1px var(--filet), 0 24px 48px -28px rgba(19, 28, 43, 0.28);
+}
+.tete-bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+  margin-bottom: var(--e2);
+}
+.tete-bloc h2 {
+  margin: 0;
+  margin-right: auto;
+}
+.pied-bloc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e3);
+  margin-top: var(--e4);
+}
+
+/* Lignes dans un bloc */
+.rang {
+  display: flex;
+  align-items: center;
+  gap: var(--e4);
+  padding: var(--e3) 0;
+  border-top: 1px solid var(--filet);
+}
+.rang:first-of-type {
+  border-top: 0;
+}
+.rang .quoi {
+  flex: 1;
+  min-width: 0;
+}
+.rang .quoi small,
+small.sous {
+  display: block;
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.rang .valeur {
+  text-align: right;
+}
+a.rang:hover .quoi strong {
+  color: var(--marine);
+}
+
+/* Bande de chiffres : une phrase avant, puis trois à cinq chiffres. */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-radius: var(--rayon);
+  margin-bottom: var(--e4);
+}
+.chiffres > div {
+  padding: var(--e4) var(--e5);
+  border-left: 1px solid var(--filet);
+}
+.chiffres > div:first-child {
+  border-left: 0;
+}
+/* Les grands chiffres en Open Sans légère : le « 1 » de la police des titres se lirait comme un « I ». */
+.chiffres strong {
+  display: block;
+  font-size: var(--t-chiffre);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--marine-fonce);
+  font-variant-numeric: tabular-nums;
+}
+.chiffres strong.attention {
+  color: var(--surveiller);
+}
+.chiffres span {
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+
+/* Segments : filtres et onglets internes, dans une pilule de verre. */
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--e1);
+  padding: var(--e1);
+  border-radius: var(--rayon-petit);
+  margin-bottom: var(--e4);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  max-width: 100%;
+}
+.segments button {
+  padding: var(--e2) var(--e4);
+  border-radius: var(--rayon-petit);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  color: var(--texte2);
+  transition: background 0.2s, color 0.2s;
+}
+.segments button:hover {
+  color: var(--marine-fonce);
+}
+.segments button.actif {
+  background: #fff;
+  color: var(--marine-fonce);
+  box-shadow: 0 1px 2px rgba(19, 28, 43, 0.12);
+}
+
+/* Tableaux : ils défilent dans leur bloc s'ils sont plus larges que l'écran. */
+.tableau-conteneur {
+  overflow-x: auto;
+}
+table.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-petit);
+}
+.tableau th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--texte3);
+  padding: var(--e2) var(--e3);
+  border-bottom: 1px solid var(--filet);
+  white-space: nowrap;
+}
+.tableau td {
+  padding: var(--e3);
+  border-bottom: 1px solid rgba(19, 28, 43, 0.06);
+  vertical-align: top;
+}
+.tableau td.nombre,
+.tableau th.nombre {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tableau td.mesure {
+  white-space: nowrap;
+}
+
+/* Grilles */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--e4);
+  align-items: start;
+}
+.fiche-principale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--e4);
+  align-items: start;
+}
+
+/* Personne : pastille ronde avec initiales */
+.personne {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--marine-fonce);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  flex: none;
+}
+
+/* Champs de saisie : le focus est un trait marine de 2 px. */
+.saisie {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--e3);
+  border: 0;
+  border-radius: var(--rayon-petit);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  color: var(--texte);
+  font: inherit;
+}
+textarea.saisie {
+  height: auto;
+  min-height: 84px;
+  padding: var(--e3);
+  resize: vertical;
+}
+.saisie:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--marine);
+}
+.saisie.invalide {
+  box-shadow: inset 0 0 0 2px var(--probleme);
+}
+.saisie.petite {
+  height: 36px;
+  font-size: var(--t-petit);
+}
+.saisie.mesure {
+  max-width: 180px;
+}
+label.champ {
+  display: block;
+  margin: var(--e3) 0;
+  font-size: var(--t-petit);
+  font-weight: 600;
+  color: var(--texte2);
+}
+label.champ .saisie {
+  margin-top: var(--e2);
+  font-weight: 400;
+}
+
+/* Pastilles : documents reçus */
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+.pastille {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e1) var(--e2);
+  padding: var(--e1) var(--e3);
+  border-radius: var(--rayon-petit);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  font-size: var(--t-petit);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Encart : version figée ou dossier en attente */
+.encart-fige {
+  margin: 0 0 var(--e4);
+  padding: var(--e3) var(--e4);
+  border-radius: var(--rayon-petit);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  font-size: var(--t-petit);
+  color: var(--texte2);
+}
+
+/* Exports du dossier de production : un bouton par fichier */
+.exports {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--e3);
+}
+.export {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--e1);
+  padding: var(--e4);
+  border-radius: var(--rayon-petit);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 0 0 1px var(--filet);
+  text-align: left;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.export:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--marine);
+}
+.export strong {
+  color: var(--marine-fonce);
+}
+.export small {
+  font-size: var(--t-petit);
+  color: var(--texte3);
+}
+.export-fichier {
+  font-family: var(--police-mesure), monospace;
+  font-size: var(--t-petit);
+  color: var(--marine);
+  overflow-wrap: anywhere;
+}
+
+.vide {
+  padding: var(--e5);
+  text-align: center;
+  color: var(--texte3);
+}
+.introuvable {
+  margin-top: var(--e6);
+}
+
+@media (max-width: 1100px) {
+  .fiche-principale,
+  .deux-colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bloc {
+    padding: var(--e4);
+  }
+  .chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chiffres > div {
+    padding: var(--e3) var(--e4);
+    border-left: 0;
+    border-top: 1px solid var(--filet);
+  }
+  .chiffres > div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .chiffres > div:nth-child(even) {
+    border-left: 1px solid var(--filet);
+  }
+  table.tableau {
+    min-width: 600px;
+  }
+  .rang {
+    flex-wrap: wrap;
+  }
+  /* Le texte d'une ligne garde au moins 200 px ; l'état ou la valeur passe dessous s'il manque de place. */
+  .rang .quoi {
+    flex: 1 1 200px;
+  }
+  .rang .valeur {
+    text-align: left;
+  }
+}

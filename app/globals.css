@@ -1,0 +1,181 @@
+/* Réglages et base de toute la démo : couleurs de l'entreprise, échelles de tailles et d'espacements,
+   fond et verre. Les autres feuilles (app/styles/) n'utilisent que les variables définies ici.
+   Couleurs lues dans la feuille de style globale du site armoben.com : marine #23344F (boutons, liens, titres),
+   ses nuances #122A51 et #38527D, gris bleuté #CBD8DC, accent chaud du thème #F9A76B.
+   Version claire du verre, comme Phineas. */
+
+:root {
+  /* RÉGLAGES : couleurs de l'entreprise */
+  --fond: #e7ecef;
+  --pale: #cbd8dc;
+  --marine: #23344f; /* la seule couleur d'action */
+  --marine-fonce: #122a51;
+  --marine-clair: #38527d;
+  --laiton: #f9a76b; /* accent chaud du site : filets et repères, jamais du texte */
+  --halo: 56, 82, 125; /* #38527D en r,g,b */
+
+  --verre: rgba(255, 255, 255, 0.62);
+  --verre-bord: rgba(255, 255, 255, 0.9);
+  --filet: rgba(19, 28, 43, 0.1);
+  --flou: 28px;
+  --texte: #131c2b;
+  --texte2: rgba(19, 28, 43, 0.78);
+  --texte3: rgba(19, 28, 43, 0.62);
+
+  /* Couleurs d'état, foncées pour rester lisibles sur le verre clair. */
+  --sain: #1c7f56;
+  --surveiller: #9a5c00;
+  --probleme: #c0352b;
+
+  /* RÉGLAGES : échelle des tailles de texte. Six tailles, avec de vrais écarts. */
+  --t-petit: 14px;
+  --t-texte: 16px;
+  --t-intertitre: 19px;
+  --t-bloc: 24px;
+  --t-chiffre: 32px;
+  --t-page: 40px;
+
+  /* RÉGLAGES : espacements, tous multiples de 4 px. */
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 32px;
+  --e7: 48px;
+  --e8: 64px;
+
+  /* Deux arrondis : les blocs, et tout ce qui est plus petit (boutons, champs, pastilles). */
+  --rayon: 22px;
+  --rayon-petit: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--texte);
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: var(--t-texte);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  background: var(--fond);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 2px solid var(--marine);
+  outline-offset: 2px;
+}
+
+/* Les titres : Open Sans légère, l'emphase vient de la taille et du contraste, pas du gras.
+   Les titres portent de vrais chiffres (« 8 dossiers ouverts ») : il faut des chiffres sans ambiguïté. */
+h1,
+h2,
+h3 {
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--marine-fonce);
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-weight: 300;
+}
+
+p {
+  margin: 0 0 var(--e3);
+}
+
+/* Codes du métier (AB-26-0418, B-01) et mesures au 1/16 de pouce : chiffres alignés comme sur un plan. */
+.code,
+.mesure {
+  font-family: var(--police-mesure), ui-monospace, monospace;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.code {
+  font-weight: 500;
+  color: var(--marine);
+}
+
+/* Le fond : gris bleuté clair, une lueur marine en haut à droite, un halo chaud en bas à gauche. */
+.fond {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fond);
+  z-index: -2;
+}
+.fond i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+.fond .halo1 {
+  width: 60vw;
+  height: 46vw;
+  right: -14vw;
+  top: -20vw;
+  background: rgba(var(--halo), 0.28);
+}
+.fond .halo2 {
+  width: 50vw;
+  height: 24vw;
+  left: 10vw;
+  top: 48vh;
+  background: rgba(203, 216, 220, 0.9);
+  transform: rotate(-12deg);
+}
+.fond .halo3 {
+  width: 34vw;
+  height: 34vw;
+  left: -14vw;
+  bottom: -18vw;
+  background: rgba(249, 167, 107, 0.22);
+}
+/* Le grain : un bruit très léger pour éviter l'aspect trop lisse. */
+.grain {
+  position: fixed;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+
+/* Le verre clair : la même recette partout. */
+.verre {
+  background: var(--verre);
+  backdrop-filter: blur(var(--flou)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--flou)) saturate(160%);
+  box-shadow: inset 0 0 0 1px var(--verre-bord), 0 0 0 1px var(--filet), 0 24px 48px -28px rgba(19, 28, 43, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
