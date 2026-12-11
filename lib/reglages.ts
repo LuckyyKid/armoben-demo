@@ -58,15 +58,16 @@ export interface Fini {
   fournisseur: string | null;
   prixPiedCarre: number;
   heuresFinitionPiedCarre: number; // 0 pour une porte achetée finie
+  couleur: string; // couleur de l'échantillon affiché à l'écran, approximative
 }
 
 export const FINIS: Fini[] = [
-  { nom: "Mélamine blanche texturée", fabrication: "interne", fournisseur: null, prixPiedCarre: 14, heuresFinitionPiedCarre: 0.02 },
-  { nom: "Thermoplastique Noyer naturel", fabrication: "externe", fournisseur: "Portes Laurentides (fictif)", prixPiedCarre: 38, heuresFinitionPiedCarre: 0 },
-  { nom: "Thermoplastique Chêne fumé", fabrication: "externe", fournisseur: "Portes Laurentides (fictif)", prixPiedCarre: 38, heuresFinitionPiedCarre: 0 },
-  { nom: "Polyester lustré Blanc pur", fabrication: "externe", fournisseur: "Façades Vallée-du-Richelieu (fictif)", prixPiedCarre: 52, heuresFinitionPiedCarre: 0 },
-  { nom: "Laque mate Brume", fabrication: "interne", fournisseur: null, prixPiedCarre: 46, heuresFinitionPiedCarre: 0.12 },
-  { nom: "Placage de chêne blanc", fabrication: "interne", fournisseur: null, prixPiedCarre: 58, heuresFinitionPiedCarre: 0.16 },
+  { nom: "Mélamine blanche texturée", fabrication: "interne", fournisseur: null, prixPiedCarre: 14, heuresFinitionPiedCarre: 0.02, couleur: "#efeee9" },
+  { nom: "Thermoplastique Noyer naturel", fabrication: "externe", fournisseur: "Portes Laurentides (fictif)", prixPiedCarre: 38, heuresFinitionPiedCarre: 0, couleur: "#7a5236" },
+  { nom: "Thermoplastique Chêne fumé", fabrication: "externe", fournisseur: "Portes Laurentides (fictif)", prixPiedCarre: 38, heuresFinitionPiedCarre: 0, couleur: "#4f4339" },
+  { nom: "Polyester lustré Blanc pur", fabrication: "externe", fournisseur: "Façades Vallée-du-Richelieu (fictif)", prixPiedCarre: 52, heuresFinitionPiedCarre: 0, couleur: "#fbfbfa" },
+  { nom: "Laque mate Brume", fabrication: "interne", fournisseur: null, prixPiedCarre: 46, heuresFinitionPiedCarre: 0.12, couleur: "#b8c1c4" },
+  { nom: "Placage de chêne blanc", fabrication: "interne", fournisseur: null, prixPiedCarre: 58, heuresFinitionPiedCarre: 0.16, couleur: "#cdb08a" },
 ];
 
 // RÉGLAGE : quincaillerie. Fournisseurs fictifs.

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import EnteteDossier from "@/components/dossier/EnteteDossier";
 import { useDemo } from "@/components/EtatDemo";
+import EchantillonFini from "@/components/interface/EchantillonFini";
 import Introuvable from "@/components/interface/Introuvable";
 import Ligne from "@/components/interface/Ligne";
 import ListePieces from "@/components/pieces/ListePieces";
@@ -47,8 +48,11 @@ function PlansAApprouver({ dossier }: { dossier: Dossier }) {
       {dossier.modeles.map((modele) => (
         <div key={modele.id} className="groupe-modele">
           <h3>
-            {modele.nom}, {modele.unites} {modele.unites === 1 ? "unité" : "unités"}, {finiDuModele(modele)}
+            {modele.nom}, {modele.unites} {modele.unites === 1 ? "unité" : "unités"}
           </h3>
+          <p className="fini-modele">
+            <EchantillonFini fini={finiDuModele(modele)} />
+          </p>
           <ListePieces modele={modele} compacte={true} />
         </div>
       ))}

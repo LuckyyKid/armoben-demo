@@ -11,6 +11,7 @@ export interface LigneBesoin {
   detail: string; // dimensions, fini ou prix unitaire
   quantite: number;
   montant: number | null; // connu pour la quincaillerie ; les portes externes sont prix sur commande
+  fini: string | null; // fini d'une porte externe, pour afficher son échantillon
 }
 
 export interface BesoinFournisseur {
@@ -52,7 +53,7 @@ export function besoinsDuDossier(dossier: Dossier): BesoinFournisseur[] {
         const article = ligneQuincaillerie.article;
         const quantite = ligneQuincaillerie.quantite * multiplicateur;
         const besoin = besoinDe(besoins, article.fournisseur, "Quincaillerie");
-        ajouter(besoin.lignes, { article: article.nom, detail: article.prix.toLocaleString("fr-CA") + " $ l'unité", quantite, montant: article.prix * quantite });
+        ajouter(besoin.lignes, { article: article.nom, detail: article.prix.toLocaleString("fr-CA") + " $ l'unité", quantite, montant: article.prix * quantite, fini: null });
       }
 
       const fini = trouverFini(piece.fini);
@@ -60,7 +61,7 @@ export function besoinsDuDossier(dossier: Dossier): BesoinFournisseur[] {
         for (const facade of facades(piece)) {
           const besoin = besoinDe(besoins, fini.fournisseur, "Portes externes");
           const detail = fraction(facade.largeur) + " × " + fraction(facade.hauteur) + " po, " + fini.nom;
-          ajouter(besoin.lignes, { article: facade.nom, detail, quantite: facade.quantite * multiplicateur, montant: null });
+          ajouter(besoin.lignes, { article: facade.nom, detail, quantite: facade.quantite * multiplicateur, montant: null, fini: fini.nom });
         }
       }
     }

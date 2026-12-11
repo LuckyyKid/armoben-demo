@@ -2,6 +2,7 @@
 // calculés par lib/approvisionnement.ts depuis la liste de pièces courante. Utilisé par l'onglet
 // Transmission du dossier et par l'écran Achats.
 
+import EchantillonFini from "@/components/interface/EchantillonFini";
 import { totalArticles, type BesoinFournisseur } from "@/lib/approvisionnement";
 import { argent } from "@/lib/format";
 
@@ -39,7 +40,16 @@ export default function BesoinsFournisseurs({ besoins }: { besoins: BesoinFourni
                 <tbody>
                   {besoin.lignes.map((ligne) => (
                     <tr key={ligne.article + ligne.detail}>
-                      <td>{ligne.article}</td>
+                      <td>
+                        {ligne.fini ? (
+                          <span className="fini">
+                            <EchantillonFini fini={ligne.fini} avecNom={false} />
+                            {ligne.article}
+                          </span>
+                        ) : (
+                          ligne.article
+                        )}
+                      </td>
                       <td className={besoin.categorie === "Portes externes" ? "mesure" : ""}>{ligne.detail}</td>
                       <td className="nombre">{ligne.quantite}</td>
                     </tr>

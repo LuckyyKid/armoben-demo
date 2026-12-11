@@ -473,3 +473,33 @@ label.champ .saisie {
     text-align: left;
   }
 }
+
+/* Images tirées des données : vignette d'une pièce et échantillon d'un fini.
+   Composants : components/pieces/VignettePiece.tsx, components/interface/EchantillonFini.tsx. */
+.piece-identite {
+  display: flex;
+  align-items: center;
+  gap: var(--e3);
+}
+.vignette-piece {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.fini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.echantillon-fini {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--fini);
+  box-shadow: inset 0 0 0 1px rgba(19, 28, 43, 0.25);
+}
+.fini-modele {
+  margin: 0 0 var(--e2);
+  font-size: var(--t-petit);
+}

@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { useDemo } from "@/components/EtatDemo";
+import EchantillonFini from "@/components/interface/EchantillonFini";
 import { Etat } from "@/components/interface/Etat";
 import { ecartsAvecDecisions, ecartsOuverts, type EcartAvecDecision } from "@/lib/conformite";
 import { argent, dateHeureLisible, dateLisible, premiereMajuscule } from "@/lib/format";
@@ -25,6 +26,8 @@ function EcartOuvert({ dossier, ecart }: { dossier: Dossier; ecart: EcartAvecDec
   const { deciderEcart } = useDemo();
   const [note, setNote] = useState("");
   const [erreur, setErreur] = useState("");
+  // Pour un écart de fini, les deux finis s'affichent avec leur échantillon : la différence se voit d'un coup.
+  const estUnFini = ecart.type === "fini différent du contrat";
 
   function assumer() {
     if (note.trim() === "") {
@@ -44,11 +47,11 @@ function EcartOuvert({ dossier, ecart }: { dossier: Dossier; ecart: EcartAvecDec
       <div className="ecart-comparaison">
         <div>
           <span className="repere">Plan remis au client</span>
-          <strong>{ecart.plan}</strong>
+          <strong>{estUnFini ? <EchantillonFini fini={ecart.plan} /> : ecart.plan}</strong>
         </div>
         <div>
           <span className="repere">{ecart.source === "contrat" ? "Contrat" : "Estimation"}</span>
-          <strong>{ecart.reference}</strong>
+          <strong>{estUnFini ? <EchantillonFini fini={ecart.reference} /> : ecart.reference}</strong>
         </div>
       </div>
       <div className="ecart-actions">

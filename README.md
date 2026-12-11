@@ -78,3 +78,10 @@ l'approbation est inscrite, le contrat figé, le dossier transmis et les avis aj
 Logo et favicon : fichiers officiels du site armoben.com, non modifiés. Couleurs du site : marine `#23344F`
 (la seule couleur d'action), ses nuances, gris bleuté `#CBD8DC` et accent chaud `#F9A76B`.
 Open Sans (police du site) pour le texte et les titres, IBM Plex Mono pour les codes et les mesures.
+
+## Images
+
+Une vignette de chaque pièce est dessinée depuis ses données (dimensions, portes, tiroirs, fini) dans la liste de pièces,
+et chaque fini a son échantillon de couleur (approximatif, réglage `couleur` dans `lib/reglages.ts`), notamment dans
+l'écran de conformité. Les photos de réalisations du site ne sont pas utilisées : associées à des projets fictifs,
+elles feraient passer de vraies cuisines pour celles de clients inventés.

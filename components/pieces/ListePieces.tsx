@@ -1,9 +1,11 @@
-// Liste de pièces d'un modèle : code, description, dimensions au 1/16 de pouce, quantité, matériau,
-// fini des façades, portes et tiroirs, mode d'installation. Une seule liste sert à la soumission,
+// Liste de pièces d'un modèle : vignette, code, description, dimensions au 1/16 de pouce, quantité, matériau,
+// fini des façades (avec son échantillon), portes et tiroirs, mode d'installation. Une seule liste sert à la soumission,
 // à la mise en production et au client.
 
+import EchantillonFini from "@/components/interface/EchantillonFini";
 import { dimensions } from "@/lib/mesures";
 import type { Modele } from "@/lib/types";
+import VignettePiece from "./VignettePiece";
 
 interface Props {
   modele: Modele;
@@ -43,12 +45,19 @@ export default function ListePieces({ modele, compacte = false }: Props) {
           {modele.pieces.map((piece) => (
             <tr key={piece.code}>
               <td>
-                <span className="code">{piece.code}</span> {piece.description}
-                <small className="sous">{ouvertures(piece.portes, piece.tiroirs)}</small>
+                <div className="piece-identite">
+                  <VignettePiece piece={piece} />
+                  <div>
+                    <span className="code">{piece.code}</span> {piece.description}
+                    <small className="sous">{ouvertures(piece.portes, piece.tiroirs)}</small>
+                  </div>
+                </div>
               </td>
               <td className="mesure">{dimensions(piece.largeur, piece.hauteur, piece.profondeur)}</td>
               <td className="nombre">{piece.quantite}</td>
-              <td>{piece.fini ?? "Aucune"}</td>
+              <td>
+                <EchantillonFini fini={piece.fini} />
+              </td>
               {!compacte && <td>{piece.materiau}</td>}
               {!compacte && <td>{piece.installation}</td>}
             </tr>

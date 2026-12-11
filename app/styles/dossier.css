@@ -332,3 +332,10 @@
     grid-column: 2;
   }
 }
+
+/* Dans un écart de fini, l'échantillon est plus grand : c'est lui qui montre la différence. */
+.ecart-comparaison .echantillon-fini {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
